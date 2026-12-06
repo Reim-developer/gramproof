@@ -1,0 +1,20 @@
+[package]
+name = "gramproof-backends"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Backend profiles and oracles for gramproof"
+
+[features]
+default = ["llguidance-oracle", "xgrammar-oracle"]
+llguidance-oracle = ["dep:llguidance"]
+xgrammar-oracle = ["dep:xgrammar"]
+
+[dependencies]
+gramproof-core = { path = "../gramproof-core" }
+serde_json = { workspace = true }
+llguidance = { workspace = true, optional = true }
+xgrammar = { workspace = true, optional = true }

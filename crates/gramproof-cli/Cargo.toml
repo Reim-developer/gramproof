@@ -1,0 +1,20 @@
+[package]
+name = "gramproof-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Command line interface for gramproof"
+
+[[bin]]
+name = "gramproof"
+path = "src/main.rs"
+
+[dependencies]
+gramproof-core = { path = "../gramproof-core" }
+gramproof-backends = { path = "../gramproof-backends" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+clap = { workspace = true }

@@ -1,0 +1,20 @@
+[package]
+name = "gramproof-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Core automata and checking machinery for gramproof"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+num-bigint = { workspace = true }
+num-rational = { workspace = true }
+num-traits = { workspace = true }
+jsonschema = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }

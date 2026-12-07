@@ -126,7 +126,7 @@ The XGrammar oracle compiles vendored C++ and requires
 `clang++` on `PATH`. Build with
 `--no-default-features` on `gramproof-backends` to omit the
 oracles (verdicts then rest on the quirk profiles alone and
-say so). Minimum supported Rust version: 1.85.
+say so). Minimum supported Rust version: 1.88.
 
 ## License
 

@@ -123,13 +123,16 @@ $ cargo test
 ```
 
 The XGrammar oracle compiles vendored C++ and requires
-`clang++` on `PATH`. Build with
+`clang++` on `PATH`. The vendored build emits clang LTO
+bitcode, so the clang LLVM version must not exceed the
+LLVM version bundled with rustc (clang 18 pairs with
+Rust 1.90; a current stable Rust pairs with a current
+clang). Build with
 `--no-default-features` on `gramproof-backends` to omit the
 oracles (verdicts then rest on the quirk profiles alone and
-say so). Minimum supported Rust version: 1.90. The oracle
-build links clang LTO objects from the vendored XGrammar
-sources; linking them requires the rust-lld default
-linker introduced in Rust 1.90 on x86_64 Linux.
+say so). Minimum supported Rust version: 1.90, the first
+release whose default linker (rust-lld) links the
+vendored oracle objects on x86_64 Linux.
 
 ## License
 

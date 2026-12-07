@@ -126,7 +126,10 @@ The XGrammar oracle compiles vendored C++ and requires
 `clang++` on `PATH`. Build with
 `--no-default-features` on `gramproof-backends` to omit the
 oracles (verdicts then rest on the quirk profiles alone and
-say so). Minimum supported Rust version: 1.88.
+say so). Minimum supported Rust version: 1.90. The oracle
+build links clang LTO objects from the vendored XGrammar
+sources; linking them requires the rust-lld default
+linker introduced in Rust 1.90 on x86_64 Linux.
 
 ## License
 

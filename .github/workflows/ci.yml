@@ -33,8 +33,12 @@ jobs:
       - name: Install clang (XGrammar oracle build)
         run: |
           sudo apt-get update && sudo apt-get install -y clang-18
-          sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-18 100
-          sudo update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-18 100
+          sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-18 200
+          sudo update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-18 200
+          sudo update-alternatives --set clang /usr/bin/clang-18
+          sudo update-alternatives --set clang++ /usr/bin/clang++-18
+          clang++ --version
+          readlink -f "$(which clang++)"
       - run: cargo clippy --workspace --all-targets -- -D warnings
 
   test:
@@ -52,8 +56,12 @@ jobs:
       - name: Install clang (XGrammar oracle build)
         run: |
           sudo apt-get update && sudo apt-get install -y clang-18
-          sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-18 100
-          sudo update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-18 100
+          sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-18 200
+          sudo update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-18 200
+          sudo update-alternatives --set clang /usr/bin/clang-18
+          sudo update-alternatives --set clang++ /usr/bin/clang++-18
+          clang++ --version
+          readlink -f "$(which clang++)"
       - run: cargo test --workspace
 
   test-no-oracles:
@@ -74,8 +82,12 @@ jobs:
       - name: Install clang (XGrammar oracle build)
         run: |
           sudo apt-get update && sudo apt-get install -y clang-18
-          sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-18 100
-          sudo update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-18 100
+          sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-18 200
+          sudo update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-18 200
+          sudo update-alternatives --set clang /usr/bin/clang-18
+          sudo update-alternatives --set clang++ /usr/bin/clang++-18
+          clang++ --version
+          readlink -f "$(which clang++)"
       - run: cargo run -p gramproof-core --example schema_witness
       - run: cargo run -p gramproof-backends --example check_order_code
       - run: cargo run -p gramproof-backends --example backend_comparison

@@ -391,7 +391,7 @@ impl Dfa {
 
     /// Number of states.
     #[must_use]
-    pub fn state_count(&self) -> usize {
+    pub const fn state_count(&self) -> usize {
         self.transitions.len()
     }
 

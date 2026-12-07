@@ -74,7 +74,7 @@ impl CharClass {
 
     /// True when the class contains no character.
     #[must_use]
-    pub fn is_empty(&self) -> bool {
+    pub const fn is_empty(&self) -> bool {
         self.intervals.is_empty()
     }
 
